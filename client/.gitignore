@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated public content snapshot (refreshed at build)
+src/publicSnapshot.json
