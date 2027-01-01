@@ -71,7 +71,7 @@ export function Projects() {
                 className="min-w-[80vw] md:min-w-[400px] snap-center bg-white dark:bg-purple-950/50 dark:backdrop-blur-xl rounded-3xl overflow-hidden shadow-lg dark:shadow-purple-950/60 border border-transparent dark:border-purple-800/40 hover:shadow-xl dark:hover:border-purple-500/50 transition-all duration-300"
               >
                 <div className="h-44">
-                  <ImageWithFallback src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                  <ImageWithFallback src={project.image} alt={project.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
 
                 <div className="p-6 md:p-8">
