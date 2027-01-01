@@ -4,8 +4,15 @@ import { Facebook } from "lucide-react";
 export function FacebookFeed() {
   useEffect(() => {
     // Load Facebook SDK
-    if (window.FB) {
-      window.FB.XFBML.parse();
+    if (window.FB?.XFBML) window.FB.XFBML.parse();
+    else if (!document.getElementById("nela-facebook-sdk")) {
+      const script = document.createElement("script");
+      script.id = "nela-facebook-sdk";
+      script.async = true;
+      script.defer = true;
+      script.crossOrigin = "anonymous";
+      script.src = "https://connect.facebook.net/sk_SK/sdk.js#xfbml=1&version=v24.0&appId=2002293354002951";
+      document.body.appendChild(script);
     }
   }, []);
 

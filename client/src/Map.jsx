@@ -183,7 +183,7 @@ export function MapSection() {
   }
 
   return (
-    <section id="videli-ste-nas" className="py-20 px-2 md:px-4 lg:px-4 relative">
+    <section id="mapa-podujati" className="py-20 px-2 md:px-4 lg:px-4 relative">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="bg-white/70 dark:bg-slate-900/60 dark:backdrop-blur-xl rounded-3xl overflow-hidden shadow-lg dark:shadow-purple-950/50 border border-violet-200/50 dark:border-purple-800/40 transition-colors duration-300">
           <div className="p-5 md:p-10">
