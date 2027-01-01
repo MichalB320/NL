@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 const root=new URL('./dist/',import.meta.url);
 const data=JSON.parse(await fs.readFile(new URL('./src/publicSnapshot.json',import.meta.url),'utf8'));
 const base='https://nebudlahostajny.sk';
+const assets=await fs.readdir(new URL('assets/',root));
+const heroPreloads=['nela3-brand-','nela3-hero-mariola-','nela3-hero-volunteers-'].map(prefix=>assets.find(f=>f.startsWith(prefix)&&f.endsWith('.webp'))).filter(Boolean).map(f=>'<link rel="preload" as="image" href="/assets/'+f+'">').join('');
 const original=await fs.readFile(new URL('index.html',root),'utf8');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s??'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'').replace(/<br\s*\/?\s*>|<\/(?:p|div|li)>/gi,'\n').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').trim();
@@ -19,6 +21,7 @@ function html({title,description,path,body,structured,ogImage}) {
  .replace(/<meta property="og:description" content="[^"]*"\s*\/?\s*>/,'<meta property="og:description" content="'+esc(description)+'">')
  .replace(/<div id="root"><\/div>/,'<div id="root">'+body+'</div>')
  .replace('</head>','<script type="application/ld+json">'+json(structured)+'</script><style>#root>.static-fallback{max-width:70rem;margin:auto;padding:2rem;font-family:Arial,sans-serif;line-height:1.55}#root>.static-fallback a{color:#8e0b83}#root>.static-fallback img{max-width:100%;height:auto}</style></head>');
+ if(path==='/')page=page.replace('</head>',heroPreloads+'</head>');
  if(ogImage)page=page.replace(/<meta property="og:image" content="[^"]*"\s*\/?\s*>/,'<meta property="og:image" content="'+esc(ogImage)+'">');
  return page;
 }
