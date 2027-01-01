@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nebudlahostajny.sk/sitemap.xml
